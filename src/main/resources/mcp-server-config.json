@@ -7,7 +7,7 @@
         "@amap/amap-maps-mcp-server"
       ],
       "env": {
-        "AMAP_MAPS_API_KEY": "***REMOVED***"
+        "AMAP_MAPS_API_KEY": "${AMAP_MAPS_API_KEY}"
       }
     }
   }

@@ -273,7 +273,7 @@ milvus:
 
 tool:
   amap:
-    api-key: ${tool.amap.api-key:}
+    api-key: ${AMAP_MAPS_API_KEY:}
     enabled: true
   bilibili:
     enabled: true

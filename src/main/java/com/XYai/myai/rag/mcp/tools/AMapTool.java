@@ -8,6 +8,7 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
@@ -17,8 +18,8 @@ import java.util.Objects;
 @Component
 public class AMapTool {
 
-    // 固定高德KEY
-    private static final String AMAP_KEY = "***REMOVED***";
+    @Value("${tool.amap.api-key:}")
+    private String amapKey;
     @Resource(name = "amapRestTemplate")
     private RestTemplate restTemplate;
 
@@ -44,7 +45,7 @@ public class AMapTool {
     ) {
         try {
             // 纯字符串拼接 + 中文编码
-            String url = "https://restapi.amap.com/v3/geocode/geo?address=" + address + "&key=" + AMAP_KEY + "&output=json";
+            String url = "https://restapi.amap.com/v3/geocode/geo?address=" + address + "&key=" + amapKey + "&output=json";
 
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
@@ -92,7 +93,7 @@ public class AMapTool {
         }
         try {
             // 纯字符串拼接
-            String url = "https://restapi.amap.com/v3/geocode/regeo?location=" + location + "&key=" + AMAP_KEY + "&output=json";
+            String url = "https://restapi.amap.com/v3/geocode/regeo?location=" + location + "&key=" + amapKey + "&output=json";
 
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
@@ -130,7 +131,7 @@ public class AMapTool {
             String url = "https://restapi.amap.com/v3/place/text?keywords=" +
                     keywords + "&types=" +
                     (types == null ? "" : types) + "&region=" + (region == null ? "" : region) + "&city_limit=" +
-                    (city_limit == null ? "" : city_limit) + "&key=" + AMAP_KEY + "&output=json";
+                    (city_limit == null ? "" : city_limit) + "&key=" + amapKey + "&output=json";
 
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
@@ -183,7 +184,7 @@ public class AMapTool {
                     "&radius=" + (radius == null ? "" : radius) + "&sortRule=" + (sortRule == null ? "" : sortRule) +
                     "&city_limit=" + (cityLimit == null ? "" : cityLimit) +
                     "&keywords=" + (keywords == null ? "" : keywords) +
-                    "&key=" + AMAP_KEY + "&output=json";
+                    "&key=" + amapKey + "&output=json";
 
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
@@ -238,7 +239,7 @@ public class AMapTool {
                     keywords + "&types=" +
                     (types == null ? "" : types) + "&location=" + (location == null ? "" : location) +
                     "&city=" + (city == null ? "" : city) + "&cityLimit=" + (cityLimit == null ? "" : cityLimit) +
-                    "&datatype=" + (datatype == null ? "" : datatype) + "&key=" + AMAP_KEY + "&output=json";
+                    "&datatype=" + (datatype == null ? "" : datatype) + "&key=" + amapKey + "&output=json";
 
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
@@ -296,7 +297,7 @@ public class AMapTool {
             // 纯字符串拼接最终URL
             String urlResult = url + "?origin=" + origin + "&destination=" + destination;
             if (directionType.trim().equals("公共")) urlResult += "&city1=" + city1 + "&city2=" + city2;
-            urlResult += "&key=" + AMAP_KEY + "&output=json&show_fields=cost";
+            urlResult += "&key=" + amapKey + "&output=json&show_fields=cost";
             String jsonStr = restTemplate.getForObject(urlResult, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
             JSONObject route = json.getJSONObject("route");
@@ -355,7 +356,7 @@ public class AMapTool {
         log.info("calculateDistance进行中");
         try {
             // 纯字符串拼接
-            String url = "https://restapi.amap.com/v3/distance?origins=" + startingPoint + "&destination=" + endingPoint + "&key=" + AMAP_KEY + "&output=json";
+            String url = "https://restapi.amap.com/v3/distance?origins=" + startingPoint + "&destination=" + endingPoint + "&key=" + amapKey + "&output=json";
 
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
@@ -389,7 +390,7 @@ public class AMapTool {
             }
             String url = "https://restapi.amap.com/v3/weather/weatherInfo?city="
                     + city + "&extensions=" + extensions
-                    + "&key=" + AMAP_KEY + "&output=json";
+                    + "&key=" + amapKey + "&output=json";
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
 
@@ -438,7 +439,7 @@ public class AMapTool {
         log.info("ipLocation进行中");
         try {
             // 纯字符串拼接
-            String url = "https://restapi.amap.com/v5/ip/location?ip=" + ip + "&type=" + type + "&key=" + AMAP_KEY + "&output=json";
+            String url = "https://restapi.amap.com/v5/ip/location?ip=" + ip + "&type=" + type + "&key=" + amapKey + "&output=json";
 
             String jsonStr = restTemplate.getForObject(url, String.class);
             JSONObject json = JSON.parseObject(jsonStr);
